@@ -1,16 +1,16 @@
-@font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:"Manrope";src:url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap}
 /* Palette : blanc cassé chaud + encre + or (aligné sur le logo noir & or) */
 :root{
- --bg:#0B0B0C;--bg-2:#141416;--surface:#18181B;--ink:#ECEDEF;--ink-2:#C9CCD1;--night:#000000;
- --gold:#E6B422;--gold-ink:#F2C94C;--gold-soft:rgba(190,145,58,.14);
- --ivory:#F4F1EA;--muted:#9A9DA3;--line:rgba(236,237,239,.12);--line-d:rgba(244,241,234,.14);
+ --bg:#FFFFFF;--bg-2:#F4F5F7;--surface:#FFFFFF;--ink:#0B0B0C;--ink-2:#3A3D42;--night:#0B0B0C;
+ --gold:#D4A017;--gold-ink:#9A7209;--gold-soft:rgba(190,145,58,.14);
+ --ivory:#F4F1EA;--muted:#61656B;--line:rgba(255,255,255,.10);--line-d:rgba(244,241,234,.14);
  --radius:18px;--r-sm:10px;--maxw:1320px;--gut:clamp(16px,4vw,56px);--ease:cubic-bezier(.2,.7,.1,1);--ease-io:cubic-bezier(.76,0,.24,1)
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 "Poppins",system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
 /* grain très léger : donne de la matière au blanc */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.035;background:url("../assets/grain.png") repeat;background-size:128px;transform:translateZ(0)}
 @media (hover:none),(pointer:coarse){body::after{display:none}}
@@ -18,10 +18,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;op
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4{font-family:"Manrope",sans-serif;font-weight:800;line-height:1.04;letter-spacing:-.02em;text-transform:uppercase}
+h1,h2,h3,h4{font-family:"Montserrat",sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em}
 em.g{font-style:normal;color:var(--gold-ink)}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
-.eyebrow{font:700 12px/1 "Manrope";letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);display:flex;align-items:center;gap:12px}
+.eyebrow{font:700 12px/1 "Montserrat";letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink);display:flex;align-items:center;gap:12px}
 .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--ivory);padding:10px 16px;z-index:400}.skip:focus{left:8px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -30,12 +30,12 @@ em.g{font-style:normal;color:var(--gold-ink)}
 
 /* Header */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .4s,transform .5s var(--ease),box-shadow .4s}
-.hdr.solid{background:rgba(11,11,12,.94);box-shadow:0 1px 0 var(--line)}
+.hdr.solid{background:rgba(255,255,255,.95);box-shadow:0 1px 0 var(--line)}
 .hdr.hide{transform:translateY(-100%)}
 .hdr-in{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
-.brand span{font:600 15px "Manrope";letter-spacing:.12em;text-transform:uppercase}
+.brand span{font:600 15px "Montserrat";letter-spacing:.12em;text-transform:uppercase}
 .nav{display:flex;gap:6px;padding:5px;border-radius:99px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--line)}
 .nav a{font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;position:relative;padding:9px 16px;border-radius:99px;color:var(--ink-2);transition:color .3s,background .3s}
 .nav a:hover{background:rgba(20,21,25,.06)}
@@ -48,15 +48,15 @@ em.g{font-style:normal;color:var(--gold-ink)}
 .menu-open .burger i:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
 .drawer{position:fixed;inset:0;background:var(--bg);z-index:120;display:flex;flex-direction:column;justify-content:center;padding:100px var(--gut) 40px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s var(--ease-io),visibility 0s .8s}
 .menu-open .drawer{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .8s var(--ease-io)}
-.drawer a.dl{font:500 clamp(34px,9vw,56px) "Manrope";letter-spacing:-.03em;padding:8px 0;display:block;border-bottom:1px solid var(--line);overflow:hidden;transform:translateY(30px);opacity:0;transition:transform .7s var(--ease),opacity .7s}
+.drawer a.dl{font:500 clamp(34px,9vw,56px) "Montserrat";letter-spacing:-.03em;padding:8px 0;display:block;border-bottom:1px solid var(--line);overflow:hidden;transform:translateY(30px);opacity:0;transition:transform .7s var(--ease),opacity .7s}
 .menu-open .drawer a.dl{transform:none;opacity:1}
 .menu-open .drawer a.dl:nth-child(2){transition-delay:.06s}.menu-open .drawer a.dl:nth-child(3){transition-delay:.12s}.menu-open .drawer a.dl:nth-child(4){transition-delay:.18s}.menu-open .drawer a.dl:nth-child(5){transition-delay:.24s}.menu-open .drawer a.dl:nth-child(6){transition-delay:.3s}
-.drawer a.dl small{font:700 11px "Manrope";color:var(--gold-ink);letter-spacing:.2em;margin-right:14px;vertical-align:middle}
+.drawer a.dl small{font:700 11px "Montserrat";color:var(--gold-ink);letter-spacing:.2em;margin-right:14px;vertical-align:middle}
 .drawer .drawer-foot{margin-top:28px;color:var(--muted);font-size:14px}
 .menu-open{overflow:hidden}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font:700 12px "Manrope";letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);position:relative;overflow:hidden;transition:color .45s var(--ease),border-color .45s;isolation:isolate;cursor:pointer;background:transparent;will-change:transform}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:99px;font:700 12px "Montserrat";letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);position:relative;overflow:hidden;transition:color .45s var(--ease),border-color .45s;isolation:isolate;cursor:pointer;background:transparent;will-change:transform}
 .btn::before{content:"";position:absolute;left:50%;top:100%;width:140%;aspect-ratio:1;border-radius:50%;background:var(--ink);transform:translate(-50%,0) scale(0);transition:transform .6s var(--ease);z-index:-1}
 .btn:hover{color:var(--ivory)}.btn:hover::before{transform:translate(-50%,-55%) scale(1)}
 .btn.solid{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
@@ -77,13 +77,13 @@ em.g{font-style:normal;color:var(--gold-ink)}
 .loader .lp{position:absolute;inset:0;background:var(--bg)}
 .loader .lp2{background:var(--night)}
 .loader-in{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.loader .wm{font:600 clamp(34px,9vw,132px)/1 "Manrope";letter-spacing:-.05em;color:var(--ink);display:flex;overflow:hidden;padding:.08em 0}
+.loader .wm{font:600 clamp(34px,9vw,132px)/1 "Montserrat";letter-spacing:-.05em;color:var(--ink);display:flex;overflow:hidden;padding:.08em 0}
 .loader .wm span{display:inline-block}
 .loader .wm .g{color:var(--gold)}
-.loader .tg{margin-top:18px;font:700 11px "Manrope";letter-spacing:.32em;text-transform:uppercase;color:var(--muted);overflow:hidden}
+.loader .tg{margin-top:18px;font:700 11px "Montserrat";letter-spacing:.32em;text-transform:uppercase;color:var(--muted);overflow:hidden}
 .loader .tg span{display:inline-block}
-.loader .foot{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;font:700 11px "Manrope";letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.loader .ct{font:500 clamp(40px,7vw,96px)/.8 "Manrope";letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.loader .foot{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;font:700 11px "Montserrat";letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.loader .ct{font:500 clamp(40px,7vw,96px)/.8 "Montserrat";letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
 .loader .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);transform-origin:left;transform:scaleX(0)}
 /* Transition de page */
 .pt{position:fixed;inset:0;z-index:450;background:var(--night);pointer-events:none;transform:translateY(100%);display:grid;place-items:center}
@@ -97,7 +97,7 @@ html.pt-in::before{content:"";position:fixed;inset:0;background:var(--night);z-i
 .cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold)}
 .cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid rgba(20,21,25,.35);display:none;align-items:center;justify-content:center;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s,border-color .4s}
 .has-cursor .cur-ring{display:flex}
-.cur-ring span{font:700 10px "Manrope";letter-spacing:.18em;text-transform:uppercase;color:var(--night);opacity:0;transition:opacity .3s}
+.cur-ring span{font:700 10px "Montserrat";letter-spacing:.18em;text-transform:uppercase;color:var(--night);opacity:0;transition:opacity .3s}
 .cur-ring.hov{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--gold);background:rgba(190,145,58,.08)}
 .cur-ring.view{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--gold);border-color:var(--gold)}
 .cur-ring.view span{opacity:1}
@@ -125,22 +125,22 @@ html.pt-in::before{content:"";position:fixed;inset:0;background:var(--night);z-i
 .hero-fallback .sweep{position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 0 300deg,rgba(190,145,58,.16) 340deg,transparent 360deg);animation:spin 9s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .hero-fallback img{width:clamp(130px,16vw,210px);border-radius:50%;position:relative;box-shadow:0 0 0 1px rgba(190,145,58,.4),0 30px 120px rgba(190,145,58,.25)}
-.hero-fallback .big{position:absolute;left:0;right:0;bottom:6%;white-space:nowrap;font:600 clamp(60px,13vw,220px)/1 "Manrope";letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(190,145,58,.3);text-transform:uppercase;text-align:center;pointer-events:none}
+.hero-fallback .big{position:absolute;left:0;right:0;bottom:6%;white-space:nowrap;font:600 clamp(60px,13vw,220px)/1 "Montserrat";letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(190,145,58,.3);text-transform:uppercase;text-align:center;pointer-events:none}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,15,18,.55),transparent 40%);pointer-events:none}
 .hero-ctrl{position:absolute;right:calc(var(--gut) + 22px);bottom:22px;z-index:2}
-.hero-ctrl button{border:1px solid var(--line-d);background:rgba(14,15,18,.72);color:var(--ivory);border-radius:99px;min-height:44px;padding:0 18px;font:700 11px "Manrope";letter-spacing:.14em;text-transform:uppercase}
+.hero-ctrl button{border:1px solid var(--line-d);background:rgba(14,15,18,.72);color:var(--ivory);border-radius:99px;min-height:44px;padding:0 18px;font:700 11px "Montserrat";letter-spacing:.14em;text-transform:uppercase}
 .hero-note{position:absolute;left:calc(var(--gut) + 24px);bottom:24px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.6);display:none;z-index:2}
 .hero.no-video .hero-note{display:block}
 .hero-badge{position:absolute;right:calc(var(--gut) + 24px);top:24px;z-index:2;width:112px;height:112px;color:var(--ivory)}
 .hero-badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
-.hero-badge text{font:700 9.5px "Manrope";letter-spacing:.32em;fill:var(--ivory);text-transform:uppercase}
+.hero-badge text{font:700 9.5px "Montserrat";letter-spacing:.32em;fill:var(--ivory);text-transform:uppercase}
 .hero-badge b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:var(--gold)}
 
 /* Marquee */
 .marquee{overflow:hidden;padding:clamp(34px,5vw,60px) 0;border-bottom:1px solid var(--line)}
 .marquee .track{display:flex;width:max-content;will-change:transform}
 .marquee .grp{display:flex;align-items:center;gap:clamp(28px,4vw,64px);padding-right:clamp(28px,4vw,64px)}
-.marquee span{font:500 clamp(30px,5vw,72px)/1 "Manrope";letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
+.marquee span{font:500 clamp(30px,5vw,72px)/1 "Montserrat";letter-spacing:-.03em;white-space:nowrap;color:var(--ink)}
 .marquee span.o{color:transparent;-webkit-text-stroke:1px var(--ink)}
 .marquee i{width:12px;height:12px;border-radius:50%;background:var(--gold);flex:none}
 
@@ -156,14 +156,14 @@ section.sec{padding:clamp(80px,12vw,170px) 0;position:relative}
 .dark .sec-head p{color:rgba(244,241,234,.6)}
 
 /* Manifeste */
-.manif{font:500 clamp(28px,4.2vw,64px)/1.12 "Manrope";letter-spacing:-.03em;max-width:22ch}
+.manif{font:500 clamp(28px,4.2vw,64px)/1.12 "Montserrat";letter-spacing:-.03em;max-width:22ch}
 .manif .w{opacity:.14;transition:opacity .2s}
 .manif-row{display:grid;grid-template-columns:1fr 2.2fr;gap:clamp(28px,5vw,80px);align-items:start}
 .manif-side{display:flex;flex-direction:column;gap:22px;color:var(--muted);max-width:34ch;padding-top:12px}
 
 .host{position:relative;margin:0;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;background:var(--bg-2);box-shadow:0 30px 60px -30px rgba(20,21,25,.35);max-width:340px}
 .host video{width:100%;height:100%;object-fit:cover}
-.host figcaption{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(251,250,247,.95);font:700 11px "Manrope";letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.host figcaption{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(251,250,247,.95);font:700 11px "Montserrat";letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
 .host .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
 @media (max-width:1024px){.manif-side{max-width:none}.host{max-width:none;aspect-ratio:4/5}}
 @media (max-width:640px){.host{aspect-ratio:1/1}}
@@ -171,7 +171,7 @@ section.sec{padding:clamp(80px,12vw,170px) 0;position:relative}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:clamp(56px,8vw,110px)}
 .stat{padding:28px 24px 8px 0;border-right:1px solid var(--line)}
 .stat:not(:first-child){padding-left:24px}.stat:last-child{border-right:0}
-.stat b{display:block;font:500 clamp(44px,6vw,92px)/1 "Manrope";letter-spacing:-.04em}
+.stat b{display:block;font:500 clamp(44px,6vw,92px)/1 "Montserrat";letter-spacing:-.04em}
 .stat b sup{font-size:.4em;color:var(--gold-ink);vertical-align:top;margin-left:4px}
 .stat>span{display:block;margin-top:12px;color:var(--muted);font-size:14px}
 
@@ -180,7 +180,7 @@ section.sec{padding:clamp(80px,12vw,170px) 0;position:relative}
 .svc{padding:34px 30px 32px;border-radius:var(--radius);background:var(--surface);box-shadow:0 0 0 1px var(--line);position:relative;display:flex;flex-direction:column;gap:18px;min-height:400px;overflow:hidden;isolation:isolate;transition:color .6s var(--ease)}
 .svc::before{content:"";position:absolute;inset:0;background:var(--night);clip-path:circle(0% at var(--mx,50%) var(--my,100%));transition:clip-path .8s var(--ease-io);z-index:-1}
 .svc:hover{color:var(--ivory)}.svc:hover::before{clip-path:circle(150% at var(--mx,50%) var(--my,100%))}
-.svc .n{font:500 13px "Manrope";color:var(--gold-ink);letter-spacing:.2em;display:flex;justify-content:space-between}
+.svc .n{font:500 13px "Montserrat";color:var(--gold-ink);letter-spacing:.2em;display:flex;justify-content:space-between}
 .svc:hover .n{color:var(--gold)}
 .svc .ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold-ink);transition:background .5s,color .5s,transform .8s var(--ease)}
 .svc:hover .ico{background:var(--gold);color:var(--night);transform:rotate(-12deg) scale(1.06)}
@@ -188,7 +188,7 @@ section.sec{padding:clamp(80px,12vw,170px) 0;position:relative}
 .svc h3{font-size:clamp(26px,2.6vw,38px);margin-top:auto}
 .svc p{color:var(--muted);transition:color .6s}
 .svc:hover p{color:rgba(244,241,234,.7)}
-.svc .more{font:700 12px "Manrope";letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:12px;align-items:center}
+.svc .more{font:700 12px "Montserrat";letter-spacing:.14em;text-transform:uppercase;display:inline-flex;gap:12px;align-items:center}
 .svc .more i{display:block;width:32px;height:1px;background:currentColor;transition:width .5s var(--ease)}
 .svc:hover .more i{width:64px;background:var(--gold)}
 
@@ -212,15 +212,15 @@ section.sec{padding:clamp(80px,12vw,170px) 0;position:relative}
 .vcard:hover .vmedia img{transform:scale(1.06)}
 .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px;background:radial-gradient(90% 70% at 50% 120%,rgba(190,145,58,.16),transparent 60%),repeating-linear-gradient(135deg,rgba(20,21,25,.03) 0 1px,transparent 1px 14px),#E9E4DA;transition:transform 1.2s var(--ease)}
 .vcard:hover .ph{transform:scale(1.04)}
-.ph b{font:600 clamp(30px,4vw,50px)/.95 "Manrope";letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(126,91,20,.6);text-transform:uppercase;overflow:hidden;word-break:break-word}
-.ph small{font:700 10px "Manrope";letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.ph b{font:600 clamp(30px,4vw,50px)/.95 "Montserrat";letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px rgba(126,91,20,.6);text-transform:uppercase;overflow:hidden;word-break:break-word}
+.ph small{font:700 10px "Montserrat";letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .ph.big b{font-size:clamp(46px,9vw,120px)}
 .vmedia .ph{justify-content:flex-end;gap:12px}.vmedia .ph small:first-child{display:none}.vmedia .ph b{font-size:clamp(24px,2.1vw,34px)}.vmedia .ph small{font-size:9px}
 .vbadges{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;z-index:2}
-.badge{font:700 10px "Manrope";letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(251,250,247,.95);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.badge{font:700 10px "Montserrat";letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(251,250,247,.95);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
 .badge.gold{background:var(--ink);color:var(--gold);box-shadow:none}
 .vinfo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.vinfo .brand-l{font:700 11px "Manrope";letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
+.vinfo .brand-l{font:700 11px "Montserrat";letter-spacing:.2em;text-transform:uppercase;color:var(--gold-ink)}
 .vinfo h3{font-size:25px}
 .vmeta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13px;margin-top:auto}
 .vmeta b{color:var(--ink);font-weight:600}
@@ -232,7 +232,7 @@ section.sec{padding:clamp(80px,12vw,170px) 0;position:relative}
 .process{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px);counter-reset:p}
 .pstep{border-top:1px solid var(--line-d);padding-top:26px;position:relative}
 .pstep::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
-.pstep .k{font:500 clamp(64px,8vw,120px)/1 "Manrope";letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(190,145,58,.6)}
+.pstep .k{font:500 clamp(64px,8vw,120px)/1 "Montserrat";letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(190,145,58,.6)}
 .pstep h3{font-size:clamp(22px,2.2vw,30px);margin:22px 0 10px}
 .pstep p{color:rgba(244,241,234,.62);max-width:36ch}
 
@@ -253,7 +253,7 @@ section.sec{padding:clamp(80px,12vw,170px) 0;position:relative}
 .layout{display:grid;grid-template-columns:290px 1fr;gap:clamp(24px,4vw,56px);padding-top:40px;padding-bottom:100px;align-items:start}
 .filters{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px;padding:24px;border-radius:var(--radius);background:var(--surface);box-shadow:0 0 0 1px var(--line)}
 .field{display:flex;flex-direction:column;gap:7px}
-.field label,.flabel{font:700 11px "Manrope";letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field label,.flabel{font:700 11px "Montserrat";letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 input,select,textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);padding:0 16px;min-height:50px;width:100%;border-radius:var(--r-sm);transition:border-color .3s,box-shadow .3s;appearance:none;-webkit-appearance:none}
 select{background-image:linear-gradient(45deg,transparent 50%,var(--gold-ink) 50%),linear-gradient(135deg,var(--gold-ink) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
 textarea{padding:14px 16px;min-height:120px;resize:vertical}
@@ -278,14 +278,14 @@ input:disabled,select:disabled{background:var(--bg-2)}
 .gal-main img{width:100%;height:100%;object-fit:cover}
 .gal-main .ph{padding:24px}
 .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-.thumbs button{aspect-ratio:4/3;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:var(--bg-2);position:relative;font:700 10px "Manrope";letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.thumbs button{aspect-ratio:4/3;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;background:var(--bg-2);position:relative;font:700 10px "Montserrat";letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .thumbs button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--gold)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
 .thumbs button.slot{box-shadow:inset 0 0 0 1px var(--line);border:1px dashed rgba(20,21,25,.2)}
 .vd h1{font-size:clamp(40px,5vw,80px);margin:14px 0 22px}
 .spec{width:100%;border-collapse:collapse;margin:26px 0}
 .spec th,.spec td{padding:14px 0;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
-.spec th{font:700 11px "Manrope";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:42%}
+.spec th{font:700 11px "Montserrat";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:42%}
 .spec td.tbc{color:var(--muted);font-style:italic}
 .crumbs{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .crumbs a:hover{color:var(--gold-ink)}
@@ -300,21 +300,21 @@ input:disabled,select:disabled{background:var(--bg-2)}
 .status a{color:var(--gold-ink);text-decoration:underline}
 .list-plain{list-style:none;border-top:1px solid var(--line)}
 .list-plain li{padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.list-plain li span:first-child{color:var(--muted);font:700 11px "Manrope";letter-spacing:.14em;text-transform:uppercase}
+.list-plain li span:first-child{color:var(--muted);font:700 11px "Montserrat";letter-spacing:.14em;text-transform:uppercase}
 .steps{counter-reset:s;list-style:none;display:grid;gap:0;border-top:1px solid var(--line)}
 .steps li{counter-increment:s;padding:22px 0 22px 64px;border-bottom:1px solid var(--line);position:relative;color:var(--muted)}
-.steps li::before{content:"0" counter(s);position:absolute;left:0;top:22px;font:500 15px "Manrope";color:var(--gold-ink)}
-.steps li b{display:block;color:var(--ink);font:500 20px "Manrope";margin-bottom:4px}
+.steps li::before{content:"0" counter(s);position:absolute;left:0;top:22px;font:500 15px "Montserrat";color:var(--gold-ink)}
+.steps li b{display:block;color:var(--ink);font:500 20px "Montserrat";margin-bottom:4px}
 
 /* Admin */
 .admin-bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap}
-.tabs button{min-height:48px;padding:0 22px;font:700 12px "Manrope";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button{min-height:48px;padding:0 22px;font:700 12px "Montserrat";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid transparent}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
 .tbl-wrap{overflow-x:auto;border-radius:var(--r-sm);box-shadow:0 0 0 1px var(--line);background:var(--surface)}
 table.tbl{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
 .tbl th,.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-.tbl th{font:700 11px "Manrope";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--bg-2)}
+.tbl th{font:700 11px "Montserrat";letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:var(--bg-2)}
 .tbl td.act{white-space:nowrap}
 .tbl td.act button{padding:8px 10px;min-height:40px;color:var(--gold-ink);font-size:13px;font-weight:600}
 .tbl td.act button.del{color:#B2463A}
@@ -329,9 +329,9 @@ dialog h3{font-size:28px;margin-bottom:20px}
 
 /* Pied de page (sombre, contraste premium) */
 .ftr{padding:clamp(70px,9vw,120px) 0 34px;background:var(--night);color:var(--ivory);margin-top:0;position:relative;overflow:hidden}
-.ftr-big{font:600 clamp(56px,14vw,240px)/.85 "Manrope";letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(190,145,58,.35);white-space:nowrap;margin:0 0 clamp(40px,6vw,80px)}
+.ftr-big{font:600 clamp(56px,14vw,240px)/.85 "Montserrat";letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(190,145,58,.35);white-space:nowrap;margin:0 0 clamp(40px,6vw,80px)}
 .ftr-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
-.ftr h4{font:700 11px "Manrope";letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.ftr h4{font:700 11px "Montserrat";letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
 .ftr ul{list-style:none;display:grid;gap:4px;color:rgba(244,241,234,.78);font-size:14.5px}
 .ftr a{transition:color .3s}.ftr a:hover{color:var(--gold)}
 .ftr .brand img{width:64px;height:64px;box-shadow:0 0 0 1px var(--line-d)}
@@ -428,10 +428,10 @@ a.more{display:inline-flex;align-items:center;min-height:44px}
 .mk-open:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:16px}
 .mk-bubble{position:relative;width:min(290px,calc(100vw - 40px));margin:0 -68px 10px 0;padding:18px 18px 16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 6px 18px;box-shadow:0 30px 60px -20px rgba(20,21,25,.35)}
 .mk-bubble[hidden]{display:none}
-.mk-bubble p{margin:0 22px 14px 0;font:500 15px/1.45 "Manrope",sans-serif}
+.mk-bubble p{margin:0 22px 14px 0;font:500 15px/1.45 "Montserrat",sans-serif}
 .mk-close{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:var(--bg-2);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
 .mk-close:hover{background:var(--ink);color:var(--ivory)}
-.mk-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:var(--gold);color:var(--night);font:700 12px "Manrope";letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.mk-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:var(--gold);color:var(--night);font:700 12px "Montserrat";letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .mk-cta svg{width:16px;height:16px;fill:currentColor}
 .mk-cta:hover{background:var(--ink);color:var(--gold)}
 [data-mascot]{width:clamp(120px,14vw,180px);aspect-ratio:140/150;cursor:pointer}
@@ -448,13 +448,24 @@ a.more{display:inline-flex;align-items:center;min-height:44px}
 .rv-ln>span{display:inline-block}
 .img-zoom{overflow:hidden}
 
-/* Ramzy Motors : thème sombre noir / or / argent */
+/* Ramzy Motors : thème blanc, or & argent, titres Montserrat */
 h1 .gold-w{color:var(--gold)}
-.nav{background:rgba(255,255,255,.04)}.nav a:hover{background:rgba(255,255,255,.08)}
-.nav a[aria-current=page]{background:linear-gradient(135deg,#f7d774,#e6b422);color:#111}
-.btn:hover{color:#111}
-.btn.solid{background:linear-gradient(135deg,#f7d774,#e6b422);color:#111;border-color:#e6b422}
-.btn.solid::before{background:#fff}.btn.solid:hover{color:#111}
+.nav{background:#F4F5F7}.nav a:hover{background:rgba(0,0,0,.05)}
+.nav a[aria-current=page]{background:var(--night);color:#fff}
+.btn.solid{background:linear-gradient(135deg,#f2c94c,#d4a017);color:#111;border-color:#d4a017}
+.btn.solid::before{background:var(--night)}.btn.solid:hover{color:#fff}
 .wa-float{background:#25d366;color:#fff}
 .host img{width:100%;height:100%;object-fit:contain;background:#000}
-@media (hover:none),(pointer:coarse){.btn:hover{color:var(--ink)}.btn.solid,.btn.solid:hover{color:#111}}
+.eyebrow::before{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.rz-hero .hero-top{text-align:center}
+.rz-hero h1{font-size:clamp(40px,8vw,120px);letter-spacing:-.02em}
+.rz-hero h1 .ln:nth-child(2){padding-left:0}
+.rz-hero h1 .gold-w{font-style:normal;font-weight:800}
+.rz-hero .eyebrow{justify-content:center}
+.rz-hero .hero-row{flex-direction:column;align-items:center;text-align:center}
+.rz-hero .hero-stage{height:clamp(320px,60vh,620px)}
+.rz-hero .hero-fallback{background:linear-gradient(135deg,#0b0b0c 0%,#1c1c1f 55%,#2a2205 100%)}
+.rz-hero .hero-fallback img{border-radius:24px;width:clamp(220px,34vw,480px)}
+.card,.svc{border-radius:24px}
+@media (hover:none),(pointer:coarse){.btn.solid,.btn.solid:hover{color:#111}}
+.rz-hero .hero-note{display:none!important}

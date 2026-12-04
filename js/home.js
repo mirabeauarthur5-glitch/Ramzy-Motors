@@ -17,6 +17,7 @@
   var hero=d.getElementById("hero"), vid=d.getElementById("heroVideo"), tog=d.getElementById("heroToggle");
   function fallback(){hero.classList.add("no-video");tog.hidden=true}
   var srcs=vid.querySelectorAll("source"), failed=0;
+  if(!srcs.length) fallback();
   srcs.forEach(function(s){s.addEventListener("error",function(){if(++failed>=srcs.length)fallback()})});
   vid.addEventListener("error",fallback);
   vid.addEventListener("loadeddata",function(){tog.hidden=false;

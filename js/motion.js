@@ -52,7 +52,7 @@
     /* Préchargeur : le nom monte lettre par lettre, compteur, puis double rideau (ivoire puis noir) */
     var L=d.createElement("div");L.className="loader";L.setAttribute("aria-hidden","true");
     var word="RamzyMotors".split("").map(function(ch,i){return '<span'+(i>=5?' class="g"':'')+'>'+ch+'</span>'}).join("");
-    L.innerHTML='<div class="lp lp2"></div><div class="lp lp1"></div><div class="loader-in"><div><div class="wm">'+word+'</div><div class="tg"><span>Votre rêve, notre mission</span></div></div></div>'+
+    L.innerHTML='<div class="lp lp2"></div><div class="lp lp1"></div><div class="loader-in"><div><div class="wm">'+word+'</div><div class="tg"><span>Votre confiance, notre priorité</span></div></div></div>'+
       '<div class="foot"><span>République du Congo</span><span class="ct">00</span></div><span class="bar"></span>';
     d.body.appendChild(L);
     if(CM.lenis)CM.lenis.stop();
