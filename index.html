@@ -1,192 +1,118 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ramzy Motors – Véhicules d'occasion de qualité</title>
-<meta name="description" content="Ramzy Motors : spécialiste de la vente de véhicules d'occasion de qualité au Congo. Fiabilité, Transparence et Service.">
-<style>
-:root{--gold:#e6b422;--gold2:#f7d774;--silver:#d9dde2;--bg:#0a0a0a;--card:#151515;--line:#242424}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#eee;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:var(--gold);color:#000;padding:8px;z-index:99}
-.wrap{max-width:1150px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
-.brand{font-weight:800;letter-spacing:2px;line-height:1.1}.brand b{color:var(--gold)}.brand small{display:block;font-weight:400;font-size:.65rem;color:#888;letter-spacing:1.5px}
-nav a{margin-left:20px;font-size:.93rem;color:#bbb}nav a:hover{color:var(--gold)}
-.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem}
-.hero{position:relative;padding:70px 0 80px;text-align:center;background:radial-gradient(ellipse at top,#2a2108 0%,transparent 60%)}
-.hero img{width:100%;max-width:640px;border-radius:12px}
-.hero h1{font-size:clamp(1.6rem,4vw,2.6rem);margin-top:18px}.hero h1 span{color:var(--gold)}
-.hero p{color:#aaa;max-width:620px;margin:12px auto 28px;font-size:1.08rem}
-.btn{display:inline-block;padding:13px 26px;border-radius:40px;font-weight:700;margin:6px;border:0;cursor:pointer;font-size:1rem}
-.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111}
-.btn-out{border:1px solid var(--silver);color:var(--silver);background:none}
-.btn-wa{background:#25d366;color:#fff}
-section{padding:70px 0}
-.alt{background:#101010;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-h2{font-size:clamp(1.5rem,3vw,2rem);text-align:center;margin-bottom:10px}h2 span{color:var(--gold)}
-.sub{text-align:center;color:#999;max-width:640px;margin:0 auto 36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
-.stat{padding:22px 10px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
-.stat b{display:block;font-size:2rem;color:var(--gold)}.stat span{color:#999;font-size:.9rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;transition:.25s}
-.card:hover{border-color:var(--gold)}
-.num{font-size:2.4rem;font-weight:800;color:transparent;-webkit-text-stroke:1px var(--gold)}
-.card h3{margin:6px 0;color:var(--gold)}.card p{color:#aaa}.card a{display:inline-block;margin-top:12px;color:var(--gold);font-weight:600}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;background:var(--card);padding:18px;border-radius:14px;border:1px solid var(--line);margin-bottom:26px}
-select,input,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #333;background:#0d0d0d;color:#eee;font:inherit}
-label{font-size:.8rem;color:#999;display:block;margin-bottom:4px}
-.car{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s;cursor:pointer}
-.car:hover{transform:translateY(-4px);border-color:var(--gold)}
-.car img{width:100%;height:190px;object-fit:cover;display:block}
-.car .b{padding:16px}.car h3{font-size:1.1rem}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.tags span{font-size:.75rem;background:#222;padding:3px 9px;border-radius:20px;color:#bbb}
-.price{color:var(--gold);font-weight:800;font-size:1.2rem}
-.empty{text-align:center;color:#999;padding:30px;grid-column:1/-1}.empty a{color:var(--gold)}
-.note{text-align:center;color:#777;font-size:.85rem;margin-top:18px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:50;padding:20px}
-.modal.on{display:grid}
-.mbox{background:var(--card);border:1px solid var(--gold);border-radius:16px;max-width:520px;width:100%;overflow:hidden;position:relative}
-.mbox img{width:100%;max-height:300px;object-fit:cover}.mbox .b{padding:20px}
-.x{position:absolute;right:10px;top:8px;background:#000a;border:0;color:#fff;font-size:1.6rem;width:40px;height:40px;border-radius:50%;cursor:pointer}
-form{max-width:640px;margin:auto;display:grid;gap:14px;grid-template-columns:1fr 1fr}
-form .full{grid-column:1/-1}
-.contact{text-align:center}
-.tel{font-size:2rem;font-weight:800;color:var(--gold);display:block;margin:6px 0 18px}
-footer{text-align:center;padding:26px;color:#666;border-top:1px solid var(--line);font-size:.9rem}
-.wa{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.5);font-size:30px;z-index:30}
-@media(max-width:760px){
- nav{display:none;position:absolute;top:66px;left:0;right:0;background:#0a0a0a;padding:10px 20px;border-bottom:1px solid var(--line)}
- nav.on{display:block}nav a{display:block;margin:12px 0}
- .burger{display:block}.stats{grid-template-columns:1fr 1fr}form{grid-template-columns:1fr}
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ramzy Motors — Showroom automobile premium · Congo</title>
+<meta name="description" content="Ramzy Motors : vente de véhicules, location automobile et recherche personnalisée au Congo.">
+<meta name="theme-color" content="#F5F2EC">
+<link rel="icon" href="assets/ramzy-logo.jpg">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(sessionStorage.getItem("cm-pt")==="1"&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-in")}catch(e){}</script>
+
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<header><div class="wrap">
-  <a href="#" class="brand"><b>RAMZY</b> MOTORS 🇨🇬<small>VOTRE CONFIANCE, NOTRE PRIORITÉ</small></a>
-  <button class="burger" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('on')">☰</button>
-  <nav onclick="this.classList.remove('on')"><a href="#showroom">Showroom</a><a href="#services">Services</a><a href="#recherche">Recherche sur mesure</a><a href="#etapes">Comment ça marche</a><a href="#contact">Contact</a></nav>
-</div></header>
-
+<header id="hdr"></header>
 <main id="main">
-<section class="hero"><div class="wrap">
-  <img src="img/logo.jpg" alt="Ramzy Motors">
-  <h1>Des véhicules d'occasion <span>de qualité</span>, en toute confiance</h1>
-  <p>Fiabilité, transparence et service. Trouvez votre prochaine voiture en un message WhatsApp.</p>
-  <a class="btn btn-gold" href="#showroom">Voir le showroom</a>
-  <a class="btn btn-out" href="#recherche">Recherche sur mesure</a>
-</div></section>
 
-<section class="alt"><div class="wrap">
-  <h2>Bienvenue chez <span>Ramzy Motors</span></h2>
-  <p class="sub">Chaque demande est traitée directement par WhatsApp : vous parlez à une vraie personne, vous recevez des photos et des réponses claires.</p>
-  <div class="stats">
-    <div class="stat"><b>7 194+</b><span>abonnés TikTok</span></div>
-    <div class="stat"><b>27,9K</b><span>j'aime</span></div>
-    <div class="stat"><b id="nb">0</b><span>véhicules en showroom</span></div>
-    <div class="stat"><b>1</b><span>clic vers WhatsApp</span></div>
+<section class="hero" id="hero" aria-label="Ouverture">
+  <div class="wrap hero-top">
+    <p class="eyebrow" data-hero>République du Congo</p>
+    <h1><span class="ln"><span>L'automobile</span></span><span class="ln"><span><span class="gold-w">d'exception,</span></span></span><span class="ln"><span>à votre portée.</span></span></h1>
+    <div class="hero-row">
+      <p class="lead" data-hero>Achat, location et recherche personnalisée de véhicules. Votre rêve, notre mission.</p>
+      <div class="hero-actions" data-hero><a class="btn solid" href="showroom.html" id="enter" data-magnetic>Entrer dans le showroom</a><a class="btn" href="recherche.html" data-magnetic>Trouver mon véhicule</a></div>
+    </div>
   </div>
-</div></section>
-
-<section id="services"><div class="wrap">
-  <h2>Nos <span>services</span></h2>
-  <p class="sub">Un accompagnement complet, de la recherche jusqu'aux papiers.</p>
-  <div class="grid">
-    <div class="card"><div class="num">01</div><h3>Vente</h3><p>Des véhicules d'occasion sélectionnés et contrôlés, aux prix clairs.</p><a href="#showroom">Voir le showroom →</a></div>
-    <div class="card"><div class="num">02</div><h3>Recherche sur mesure</h3><p>Vous ne trouvez pas votre modèle ? Dites-nous ce que vous cherchez, on le trouve pour vous.</p><a href="#recherche">Faire une demande →</a></div>
-    <div class="card"><div class="num">03</div><h3>Accompagnement</h3><p>Visite, essai, négociation et documents : on vous suit à chaque étape.</p><a href="#contact">Nous contacter →</a></div>
+  <div class="hero-stage">
+    <div class="hero-media">
+      <video id="heroVideo" muted playsinline loop autoplay preload="auto" poster="assets/video/hero-360-poster.jpg" aria-label="Véhicule en rotation à 360 degrés">
+        <source src="assets/video/hero-360.webm" type="video/webm">
+        <source src="assets/video/hero-360.mp4" type="video/mp4">
+      </video>
+      <div class="hero-fallback" aria-hidden="true"><span class="sweep"></span><span class="stage"></span><span class="stage s2"></span><span class="stage s3"></span><img src="assets/ramzy-logo.jpg" width="195" height="195" alt=""><span class="big">Ramzy Motors</span></div>
+      <div class="hero-shade"></div>
+      <div class="hero-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">Votre rêve · notre mission · </textPath></text></svg><b>✦</b></div>
+      <p class="hero-note">Séquence vidéo 360° : fichier à fournir</p>
+      <div class="hero-ctrl"><button id="heroToggle" type="button" aria-label="Mettre la vidéo en pause" hidden>Pause</button></div>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="showroom" class="alt"><div class="wrap">
-  <h2>Le <span>showroom</span></h2>
-  <p class="sub">Cliquez sur un véhicule pour voir le détail et le réserver sur WhatsApp.</p>
-  <div class="filters">
-    <div><label for="fb">Marque</label><select id="fb"><option value="">Toutes</option></select></div>
-    <div><label for="fc">Catégorie</label><select id="fc"><option value="">Toutes</option></select></div>
-    <div><label for="fp">Budget max (FCFA)</label><select id="fp"><option value="">Illimité</option><option>2000000</option><option>5000000</option><option>10000000</option><option>20000000</option></select></div>
-    <div style="align-self:end"><button class="btn btn-out" style="margin:0;width:100%" onclick="resetF()">Réinitialiser</button></div>
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section class="sec" id="maison">
+  <div class="wrap">
+    <div class="manif-row">
+      <div class="manif-side"><p class="eyebrow">La maison</p>
+        <figure class="host"><video id="hostVideo" muted playsinline loop autoplay preload="metadata" poster="assets/video/hote-accueil-poster.jpg" aria-label="Un conseiller Ramzy Motors vous accueille dans le showroom"><source src="assets/video/hote-accueil.webm" type="video/webm"><source src="assets/video/hote-accueil.mp4" type="video/mp4"></video><figcaption><span class="dot"></span>Bienvenue chez Ramzy Motors</figcaption></figure><p>Chaque demande est traitée directement par échange WhatsApp : vous décrivez votre besoin, nous revenons vers vous avec les véhicules, prix et disponibilités confirmés.</p><a class="btn" style="align-self:flex-start" href="a-propos.html" data-magnetic>Découvrir Ramzy Motors</a></div>
+      <p class="manif" id="manif">Ramzy Motors vous accompagne pour acheter un véhicule, en louer un, ou le faire rechercher selon vos critères, au Congo.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b><span data-count="27">27</span><sup>k+</sup></b><span>j'aime sur TikTok</span></div>
+      <div class="stat"><b><span data-count="3">3</span></b><span>services : vente, location, recherche</span></div>
+      <div class="stat"><b><span data-count="7">7</span><sup>k+</sup></b><span>abonnés sur TikTok</span></div>
+      <div class="stat"><b>1<sup>clic</sup></b><span>pour nous écrire sur WhatsApp</span></div>
+    </div>
   </div>
-  <div class="grid" id="cars"></div>
-  <p class="note">Prix et disponibilité à confirmer par WhatsApp. Le stock évolue chaque semaine.</p>
-</div></section>
+</section>
 
-<section id="recherche"><div class="wrap">
-  <h2>Recherche <span>sur mesure</span></h2>
-  <p class="sub">Remplissez ce formulaire : votre demande s'ouvre directement dans WhatsApp.</p>
-  <form id="f">
-    <div><label for="r1">Votre nom</label><input id="r1" required></div>
-    <div><label for="r2">Marque / modèle souhaité</label><input id="r2" placeholder="ex : Toyota RAV4" required></div>
-    <div><label for="r3">Année minimum</label><input id="r3" type="number" placeholder="ex : 2015"></div>
-    <div><label for="r4">Budget max (FCFA)</label><input id="r4" placeholder="ex : 5 000 000"></div>
-    <div class="full"><label for="r5">Précisions (boîte auto, couleur…)</label><textarea id="r5" rows="3"></textarea></div>
-    <div class="full" style="text-align:center"><button class="btn btn-wa">💬 Envoyer sur WhatsApp</button></div>
-  </form>
-</div></section>
-
-<section id="etapes" class="alt"><div class="wrap">
-  <h2>Comment <span>ça marche</span></h2>
-  <p class="sub">Trois étapes simples.</p>
-  <div class="grid">
-    <div class="card"><div class="num">01</div><h3>Décrivez votre besoin</h3><p>Choisissez un véhicule du showroom ou envoyez une recherche sur mesure.</p></div>
-    <div class="card"><div class="num">02</div><h3>Recevez nos propositions</h3><p>Photos, vidéos, prix et infos détaillées directement sur WhatsApp.</p></div>
-    <div class="card"><div class="num">03</div><h3>Rencontrez-nous</h3><p>Venez voir et essayer le véhicule, puis repartez avec en toute confiance.</p></div>
+<section class="sec band" id="services">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Services</p><h2><span class="mask"><span>Trois façons</span></span><span class="mask"><span>de rouler.</span></span></h2></div><p>Un interlocuteur unique, du premier message à la remise des clés.</p></div>
+    <div class="services">
+      <article class="svc"><span class="n"><span>01</span><span>Vente</span></span><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 14l2-6a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 8l2 6v4h-2.5M3 14v4h2.5M3 14h18M8.5 18h7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><h3>Vente de véhicules</h3><p>Parcourez le showroom et demandez les informations d'un véhicule en un geste, directement sur WhatsApp.</p><a class="more" href="showroom.html">Voir le showroom <i></i></a></article>
+      <article class="svc"><span class="n"><span>02</span><span>Location</span></span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg></span><h3>Location automobile</h3><p>Précisez vos dates, votre ville et le type de véhicule souhaité. Nous confirmons la disponibilité.</p><a class="more" href="location.html">Demander une location <i></i></a></article>
+      <article class="svc"><span class="n"><span>03</span><span>Sur mesure</span></span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><h3>Recherche personnalisée</h3><p>Marque, modèle, budget, année : nous recherchons le véhicule qui correspond à votre demande.</p><a class="more" href="recherche.html">Lancer une recherche <i></i></a></article>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="contact" class="contact"><div class="wrap">
-  <h2>Nous <span>contacter</span></h2>
-  <p class="sub">Une question, un essai, une négociation ? On vous répond rapidement.</p>
-  <a class="tel" href="tel:+242050891313">📞 05 089 13 13</a>
-  <a class="btn btn-wa" href="https://wa.me/242050891313" target="_blank" rel="noopener">💬 WhatsApp</a>
-  <a class="btn btn-out" href="https://www.tiktok.com/@ramzymotors12" target="_blank" rel="noopener">🎵 TikTok @ramzymotors12</a>
-</div></section>
+<section class="sec" id="selection" style="padding-bottom:clamp(60px,8vw,110px)">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Sélection</p><h2><span class="mask"><span>Le showroom</span></span><span class="mask"><span>en aperçu.</span></span></h2></div>
+    <div><p>Catalogue d'exemple : prix, années et disponibilités sont à confirmer pour chaque véhicule.</p><a class="btn" style="margin-top:18px" href="showroom.html" data-magnetic>Tout le catalogue</a></div></div>
+  </div>
+  <div class="hs" id="hs">
+    <div class="hs-track" id="featured"></div>
+    <div class="hs-progress"><i id="hsBar"></i></div>
+  </div>
+</section>
+
+<section class="sec dark on-dark" id="process">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Comment ça marche</p><h2><span class="mask"><span>Simple,</span></span><span class="mask"><span>direct, humain.</span></span></h2></div><p>Pas de formulaire interminable : tout se passe en conversation.</p></div>
+    <div class="process">
+      <div class="pstep"><span class="k">01</span><h3>Vous décrivez votre besoin</h3><p>Achat, location ou recherche : un message WhatsApp suffit, depuis le site ou votre téléphone.</p></div>
+      <div class="pstep"><span class="k">02</span><h3>Nous vous proposons</h3><p>Nous revenons vers vous avec les véhicules correspondants, leurs prix et leurs disponibilités confirmés.</p></div>
+      <div class="pstep"><span class="k">03</span><h3>On se rencontre</h3><p>Rendez-vous avec notre équipe pour voir le véhicule et finaliser votre projet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="acces">
+  <div class="wrap">
+    <div class="cta on-dark">
+      <p class="eyebrow">République du Congo</p>
+      <h2><span class="mask"><span>Parlons de votre</span></span><span class="mask"><span><em>prochain véhicule.</em></span></span></h2>
+      <p>Adresses exactes du showroom : à communiquer. Contactez-nous pour convenir d'un rendez-vous.</p>
+      <div class="actions"><a class="btn gold wa" target="_blank" rel="noopener" id="homeWa" href="#" data-magnetic>WhatsApp</a><a class="btn" href="tel:+242050891313" data-magnetic>+242 05 089 13 13</a><a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@ramzymotors12">TikTok</a><a class="btn" href="contact.html">Page contact</a></div>
+      <div data-mascot aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
 </main>
-
-<footer>© <span id="y"></span> Ramzy Motors — Votre confiance, notre priorité</footer>
-<a class="wa" href="https://wa.me/242050891313" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-
-<div class="modal" id="m" onclick="if(event.target===this)closeM()"><div class="mbox" id="mb"></div></div>
-
-<script>
-const WA="242050891313";
-// ===== Pour ajouter / modifier un véhicule : éditez cette liste =====
-// prix en FCFA (0 = prix sur demande)
-const cars=[
- {marque:"Mercedes",modele:"GLB",annee:"",cat:"SUV",prix:0,boite:"Automatique",img:"mercedes.jpg",desc:"Mercedes GLB noir, disponible chez Ramzy Motors."},
- {marque:"Toyota",modele:"Blade",annee:"",cat:"Citadine",prix:3000000,boite:"",img:"blade.jpg",desc:"Toyota Blade gris, économique et fiable."},
- {marque:"Toyota",modele:"RAV4",annee:"2016",cat:"SUV",prix:7000000,boite:"",img:"rav4-2016.jpg",desc:"Toyota RAV4 2016 bleu. Prix à revoir."},
- {marque:"Toyota",modele:"RAV4",annee:"",cat:"SUV",prix:1500000,boite:"",img:"rav4.jpg",desc:"Toyota RAV4 gris, robuste et polyvalent."}
-];
-// =====================================================================
-const $=id=>document.getElementById(id);
-const fmt=p=>p?p.toLocaleString('fr-FR').replace(/ /g,' ')+' FCFA':'Prix sur demande';
-const name=c=>`${c.marque} ${c.modele}${c.annee?' '+c.annee:''}`;
-const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-[...new Set(cars.map(c=>c.marque))].forEach(v=>$('fb').add(new Option(v,v)));
-[...new Set(cars.map(c=>c.cat))].forEach(v=>$('fc').add(new Option(v,v)));
-[...$('fp').options].forEach(o=>{if(o.value)o.text='≤ '+fmt(+o.value)});
-function render(){
- const b=$('fb').value,c=$('fc').value,p=+$('fp').value||Infinity;
- const list=cars.map((x,i)=>({...x,i})).filter(x=>(!b||x.marque===b)&&(!c||x.cat===c)&&(x.prix===0||x.prix<=p));
- $('cars').innerHTML=list.length?list.map(x=>`<div class="car" onclick="openM(${x.i})"><img src="img/${x.img}" alt="${name(x)}" loading="lazy"><div class="b"><h3>${name(x)}</h3><div class="tags"><span>${x.cat}</span>${x.boite?`<span>${x.boite}</span>`:''}</div><div class="price">${fmt(x.prix)}</div></div></div>`).join('')
- :`<div class="empty">Aucun véhicule ne correspond. <a href="#recherche">Faites une recherche sur mesure →</a></div>`;
-}
-function resetF(){$('fb').value=$('fc').value=$('fp').value='';render()}
-function openM(i){const c=cars[i];$('mb').innerHTML=`<button class="x" onclick="closeM()" aria-label="Fermer">×</button><img src="img/${c.img}" alt="${name(c)}"><div class="b"><h3>${name(c)}</h3><div class="tags"><span>${c.cat}</span>${c.boite?`<span>${c.boite}</span>`:''}${c.annee?`<span>${c.annee}</span>`:''}</div><div class="price">${fmt(c.prix)}</div><p style="color:#aaa;margin:10px 0 16px">${c.desc}</p><a class="btn btn-wa" style="margin:0" target="_blank" rel="noopener" href="${wa('Bonjour Ramzy Motors, je suis intéressé(e) par : '+name(c)+' ('+fmt(c.prix)+'). Est-il toujours disponible ?')}">💬 Réserver sur WhatsApp</a></div>`;$('m').classList.add('on')}
-function closeM(){$('m').classList.remove('on')}
-document.addEventListener('keydown',e=>e.key==='Escape'&&closeM());
-['fb','fc','fp'].forEach(id=>$(id).onchange=render);
-$('f').onsubmit=e=>{e.preventDefault();const v=n=>$('r'+n).value.trim();
- window.open(wa(`Bonjour Ramzy Motors, recherche sur mesure :\n- Nom : ${v(1)}\n- Véhicule : ${v(2)}\n- Année min : ${v(3)||'-'}\n- Budget max : ${v(4)||'-'}\n- Précisions : ${v(5)||'-'}`),'_blank')};
-$('nb').textContent=cars.length;$('y').textContent=new Date().getFullYear();render();
-</script>
+<footer id="ftr"></footer>
+<script src="data/vehicles.js"></script>
+<script src="data/images.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>
